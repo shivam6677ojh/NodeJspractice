@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Chat App</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        #messages {
+            list-style: none;
+            padding: 0;
+        }
+
+        #messages li {
+            padding: 5px;
+            background: #eee;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Socket.IO Chat App</h2>
+
+    <ul id="messages"></ul>
+
+    <input id="msg" autocomplete="off" />
+    <button onclick="sendMsg()">Send</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        function sendMsg() {
+            const input = document.getElementById("msg");
+            socket.emit("chat message", input.value);
+            input.value = "";
+        }
+        
+        socket.on("chat message", (msg) => {
+            const li = document.createElement("li");
+            li.innerText = msg;
+            document.getElementById("messages").appendChild(li);
+        });
+    </script>
+
+</body>
+
+</html>
